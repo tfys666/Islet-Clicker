@@ -21,14 +21,9 @@
 - **配置持久化**：语言、频率、热键、鼠标按键写入 `config.json`，下次启动自动恢复。
 - **菜单栏**：设置 → 语言、帮助 → 使用说明、关于。
 
-## 🚀 快速开始
+## 🚀 快速开始（从源码构建）
 
-**方式一：直接运行（推荐）**
-
-1. 从仓库 `dist/` 目录下载 `连点器.exe`；
-2. 双击运行即可，无需安装任何依赖。
-
-**方式二：从源码构建**
+本仓库仅包含源代码，不直接提供预编译的 `exe`。若想直接拿到可运行程序，请从下方「下载预编译版本」的网盘获取。
 
 ```bash
 python -m venv venv
@@ -36,7 +31,14 @@ venv\Scripts\pip install -r requirements.txt
 python build.py
 ```
 
-构建产物位于 `dist/连点器.exe`。
+构建产物为 `连点器.exe`，位于项目根目录。
+
+## 💾 下载预编译版本（外部）
+
+不想自己构建？预编译好的 `连点器.exe` 放在阿里云盘（提取码 `h95y`），下载后双击即可运行，无需安装：
+
+- 网盘链接：https://www.alipan.com/s/5pqHo3sY4q9
+- 提取码：`h95y`
 
 ## 📖 使用说明
 
@@ -60,15 +62,16 @@ python build.py
 
 ## 📁 目录结构
 
-| 文件 / 目录 | 说明 |
+所有文件均位于项目根目录（无二级目录）：
+
+| 文件 | 说明 |
 | --- | --- |
 | `main.py` | CustomTkinter GUI、全局热键监听线程与连点循环线程；含按键捕获、i18n、菜单、图标与配置持久化 |
 | `clicker_core.py` | 纯逻辑模块（频率 ⇄ 间隔转换、热键解析与格式化、输入校验），不依赖 tkinter / pynput，可独立单元测试 |
 | `build.py` | PyInstaller 单文件打包脚本 |
 | `requirements.txt` | 运行与打包依赖清单 |
-| `tests/test_clicker_core.py` | 纯逻辑模块的单元测试（共 71 项用例） |
-| `assets/logo.ico` | 应用与 exe 图标 |
-| `dist/连点器.exe` | 打包好的单文件可执行程序（最终交付物） |
+| `test_clicker_core.py` | 纯逻辑模块的单元测试（共 71 项用例） |
+| `logo.ico` | 应用与 exe 图标 |
 
 ## 🔧 从源码构建
 
@@ -84,17 +87,17 @@ python build.py
 
 ```bash
 pyinstaller --onefile --windowed --name 连点器 ^
-  --icon assets/logo.ico ^
-  --add-data "assets;assets" ^
+  --icon logo.ico ^
+  --add-data "logo.ico;assets" ^
   --collect-all customtkinter ^
   --hidden-import customtkinter ^
   --hidden-import pynput.keyboard._win32 ^
   --hidden-import pynput.mouse._win32 ^
   --collect-all pynput ^
-  --distpath dist --workpath build main.py
+  --distpath . --workpath build main.py
 ```
 
-构建完成后，单文件 `exe` 位于 `dist/连点器.exe`。
+构建完成后，单文件 `exe` 位于项目根目录 `连点器.exe`。
 
 ## 🧪 测试
 
